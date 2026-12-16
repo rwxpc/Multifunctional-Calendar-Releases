@@ -1,17 +1,17 @@
 {
   "name": "多功能日历",
-  "version": "3.0.6",
-  "tag": "v3.0.6",
+  "version": "3.0.7",
+  "tag": "v3.0.7",
   "releaseDate": "2026-12-16",
   "notes": [
-    "仓库拆分：源码仓 rwxpc/Multifunctional-Calendar 转为私有，新增公开发布仓 rwxpc/Multifunctional-Calendar-Releases，版本信息与 exe 只从发布仓对外分发",
-    "「关于 → 检查更新」改为读取发布仓 main 分支 version.json（首选通道），失败时回退发布仓 Releases API，下载地址限定为发布仓域名",
-    "版本比较改为逐段数值比较（如 3.0.10 > 3.0.9），远端版本不高于本机时显示「已是最新版」，不再因版本号不一致误报「有新版本」"
+    "修复升级安装中途报错「不能打开要写入的文件 …ClockHook11.dll」：该 DLL 被任务栏时钟 hook 注入 explorer.exe 长期加载，安装器直接覆盖会失败；现安装前先连同子进程结束旧程序，并把被占用的 hook DLL 与主程序改名让位后再写入新文件，旧文件重启后由系统自动清理",
+    "结束旧进程改为 taskkill /F /T（连同子进程）",
+    "卸载程序同步加固：先通知时钟 hook 停止，被 explorer 占用的残余文件通过「重启后删除」清理，避免卸载残留"
   ],
   "fileName": "Calendar.EXE",
-  "size": 72129994,
-  "sha256": "acd6aa58829fb68def0c53b71e73547c1ade60d1b98aa70ccfd5a7a3f61b1e9a",
-  "downloadUrl": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.0.6/Calendar.EXE",
-  "releasePage": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/tag/v3.0.6",
+  "size": 72142113,
+  "sha256": "1bbc89dfdfb542adfa31adb1db89ab9cbfdd67247d9301d6dc1f090c910bd97d",
+  "downloadUrl": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.0.7/Calendar.EXE",
+  "releasePage": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/tag/v3.0.7",
   "changelogUrl": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/blob/main/CHANGELOG.md"
 }
