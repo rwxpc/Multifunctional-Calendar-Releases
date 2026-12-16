@@ -1,0 +1,17 @@
+{
+  "name": "多功能日历",
+  "version": "3.0.6",
+  "tag": "v3.0.6",
+  "releaseDate": "2026-12-16",
+  "notes": [
+    "仓库拆分：源码仓 rwxpc/Multifunctional-Calendar 转为私有，新增公开发布仓 rwxpc/Multifunctional-Calendar-Releases，版本信息与 exe 只从发布仓对外分发",
+    "「关于 → 检查更新」改为读取发布仓 main 分支 version.json（首选通道），失败时回退发布仓 Releases API，下载地址限定为发布仓域名",
+    "版本比较改为逐段数值比较（如 3.0.10 > 3.0.9），远端版本不高于本机时显示「已是最新版」，不再因版本号不一致误报「有新版本」"
+  ],
+  "fileName": "Calendar.EXE",
+  "size": 72129994,
+  "sha256": "acd6aa58829fb68def0c53b71e73547c1ade60d1b98aa70ccfd5a7a3f61b1e9a",
+  "downloadUrl": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.0.6/Calendar.EXE",
+  "releasePage": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/tag/v3.0.6",
+  "changelogUrl": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/blob/main/CHANGELOG.md"
+}
