@@ -2,6 +2,12 @@
 
 多功能日历各版本更新记录（新版本在最上方）。
 
+## v3.0.7（2026-12-16）
+
+- 修复升级安装中途报错「不能打开要写入的文件 …ClockHook11.dll」：该 DLL 被任务栏时钟 hook 注入 explorer.exe 长期加载，安装器直接覆盖会失败；现安装前先连同子进程结束旧程序，并把被占用的 hook DLL 与主程序改名让位后再写入新文件，旧文件重启后由系统自动清理
+- 结束旧进程改为 taskkill /F /T（连同子进程）
+- 卸载程序同步加固：先通知时钟 hook 停止，被 explorer 占用的残余文件通过「重启后删除」清理，避免卸载残留
+
 ## v3.0.6（2026-12-16）
 
 - 仓库拆分：源码仓 rwxpc/Multifunctional-Calendar 转为私有，新增公开发布仓 rwxpc/Multifunctional-Calendar-Releases，版本信息与 exe 只从发布仓对外分发
