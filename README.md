@@ -9,8 +9,8 @@
 | 版本号 | **3.0.9**（tag `v3.0.9`） |
 | 发布日期 | 2026-12-21 |
 | 安装包 | [Calendar.EXE](https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.0.9/Calendar.EXE) |
-| 大小 | 67,757,230 字节 |
-| SHA-256 | `480f498f43e6000bba73e6af1368d9a7ed4a439888ff348fc55deb7cd3c8df01` |
+| 大小 | 67,748,903 字节 |
+| SHA-256 | `37d24951fd2bceb1c007acd08cbb0c88bfebc34c72823712cfa6759a53747bad` |
 
 ## 本版本更新
 
