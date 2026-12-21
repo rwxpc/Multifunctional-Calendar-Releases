@@ -6,15 +6,18 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 版本号 | **3.0.8**（tag `v3.0.8`） |
+| 版本号 | **3.0.9**（tag `v3.0.9`） |
 | 发布日期 | 2026-12-21 |
-| 安装包 | [Calendar.EXE](https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.0.8/Calendar.EXE) |
-| 大小 | 67,773,980 字节 |
-| SHA-256 | `6020a4641c9aa89baf30afc0d3ee3606add8e044e3dd1413c814271ee94547e1` |
+| 安装包 | [Calendar.EXE](https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.0.9/Calendar.EXE) |
+| 大小 | 67,757,230 字节 |
+| SHA-256 | `480f498f43e6000bba73e6af1368d9a7ed4a439888ff348fc55deb7cd3c8df01` |
 
 ## 本版本更新
 
-- 更新程序图标为新版 Calendar.png（含安装图标、主程序图标、关于页 logo），功能与版本号不变（3.0.8）
+- 更新程序图标为新版 Calendar.png（安装包图标、主程序图标、关于页 logo 同步更新）
+- 版本号升级至 3.0.9，已安装 3.0.8 的用户现在可以通过「关于 → 检查更新」收到新版本提示
+- 保留 3.0.8 的全部稳定性改进：语言包精简、休眠唤醒自愈、数据原子写入与损坏修复
+- 升级安装不会丢失已有日程、清单与设置数据
 
 ## 文件说明
 
