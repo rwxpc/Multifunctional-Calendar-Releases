@@ -2,6 +2,14 @@
 
 多功能日历各版本更新记录（新版本在最上方）。
 
+## v3.1.2（2026-12-23）
+
+- 修复 3.1.1 在 Windows 10/11 升级安装后桌面黑屏的问题（保留 Win7 系统日历替换修复）
+- 移除安装段结束并重启 explorer.exe 的逻辑：旧 hook 已由 clock-ctl.exe --stop 内部 ClockHookDetach/ClockHookStop 安全卸载，无需中断桌面 shell，避免提权安装器拉起高完整性 explorer 造成黑屏
+- 保留 clock-ctl.exe --stop 与 %APPDATA%\electron-calendar\hook.state 陈旧状态清理，Win7 升级后仍能重新注入并替换系统日历
+- 旧 .old 文件改由 Delete /REBOOTOK 登记，下次系统重启自动清除，不影响本次安装与使用
+- 版本号升级至 3.1.2，原有日程、提醒与桌面事项清单数据不受影响
+
 ## v3.1.1（2026-12-23）
 
 - 修复 Win7 x64 从 3.0.9 升级后任务栏系统日历未被替换的问题（Win10/11 不受影响）
