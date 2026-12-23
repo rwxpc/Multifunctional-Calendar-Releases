@@ -2,6 +2,15 @@
 
 多功能日历各版本更新记录（新版本在最上方）。
 
+## v3.1.3（2026-12-23）
+
+- 修复 Windows 7 升级安装后任务栏系统日历未被替换的问题，同时保持 Windows 10/11 不黑屏
+- 安装器按系统版本分支：仅 Windows 7（CurrentVersion=6.1）且此前安装过任务栏 hook 时，在复制完成后结束 explorer.exe 以释放旧 ClockHook.dll 映射，并依赖 Winlogon 以用户原完整性自动重启，不主动提权拉起
+- Windows 10/11 继续使用 ClockHook11.dll XAML hook 与 --stop 安全卸载，不重启 explorer，避免桌面黑屏
+- 保留 clock-ctl.exe --stop 与 %APPDATA%\electron-calendar\hook.state 陈旧状态清理，升级安装不丢失日程、提醒与桌面事项清单数据
+- 若 Win7 系统被禁用了 AutoRestartShell，安装后请手动重启 explorer.exe 或注销重新登录一次以完成任务栏日历替换
+- 版本号升级至 3.1.3
+
 ## v3.1.2（2026-12-23）
 
 - 修复 3.1.1 在 Windows 10/11 升级安装后桌面黑屏的问题（保留 Win7 系统日历替换修复）
