@@ -9,8 +9,8 @@
 | 版本号 | **3.1.0**（tag `v3.1.0`） |
 | 发布日期 | 2026-12-23 |
 | 安装包 | [Calendar.EXE](https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.1.0/Calendar.EXE) |
-| 大小 | 67,757,502 字节 |
-| SHA-256 | `e1c9a5bfa19b76ace34da578daea0f6e8cea65e5c0ac561aea55e7ca7bf3fc36` |
+| 大小 | 67,927,834 字节 |
+| SHA-256 | `7d3d23e0e87454513eb96a3d8ba2b9627b6e282ba575321faca93d3849dc5e00` |
 
 ## 本版本更新
 
@@ -18,6 +18,9 @@
 - 内存占用优化：AudioService 内联到主进程，减少一个常驻辅助进程
 - 内存占用优化：精简 Chromium 后台组件（崩溃上报、后台网络、组件更新、默认应用、扩展、同步、首次运行）
 - 仅调整本程序自带的 Chromium 运行时开关，不依赖系统 Chrome/Chromium，提醒声音与天气联网功能不受影响
+- 安装后主程序与卸载程序分别命名为 Calendar.exe 与 UnCalendar.exe，桌面快捷方式「多功能日历」指向 Calendar.exe
+- 修复安装器自终止问题：安装包与安装后主程序同名时，不再用 taskkill /IM 误杀安装器自身，改为按目标路径精确结束旧进程
+- 开机自动运行选项改用 NSIS 原生组件页，默认勾选、可取消，兼容交互式与静默安装
 - 版本号升级至 3.1.0，覆盖范围与 3.0.9 一致，升级安装不会丢失已有日程与清单数据
 
 ## 文件说明
