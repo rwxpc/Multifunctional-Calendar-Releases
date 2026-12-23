@@ -1,19 +1,19 @@
 {
   "name": "多功能日历",
-  "version": "3.1.1",
-  "tag": "v3.1.1",
+  "version": "3.1.2",
+  "tag": "v3.1.2",
   "releaseDate": "2026-12-23",
   "notes": [
-    "修复 Win7 x64 从 3.0.9 升级后任务栏系统日历未被替换的问题（Win10/11 不受影响）",
-    "安装前先调用 clock-ctl.exe --stop 安全卸载旧时钟 hook，并清理 %APPDATA%\\electron-calendar\\hook.state 等陈旧注入状态，避免新主程序误判「已注入」而跳过",
-    "升级安装后自动重启 explorer.exe，释放旧 .old DLL 映射，确保新 ClockHook.dll 被重新注入并接管系统日历",
-    "clock.ini 中保留用户时钟显示设置，[Launch] Cmd 指向新的 Calendar.exe",
-    "版本号升级至 3.1.1，覆盖范围与 3.1.0 一致，升级安装不会丢失已有日程与清单数据"
+    "修复 3.1.1 在 Windows 10/11 升级安装后桌面黑屏的问题（保留 Win7 系统日历替换修复）",
+    "移除安装段结束并重启 explorer.exe 的逻辑：旧 hook 已由 clock-ctl.exe --stop 内部 ClockHookDetach/ClockHookStop 安全卸载，无需中断桌面 shell，避免提权安装器拉起高完整性 explorer 造成黑屏",
+    "保留 clock-ctl.exe --stop 与 %APPDATA%\\electron-calendar\\hook.state 陈旧状态清理，Win7 升级后仍能重新注入并替换系统日历",
+    "旧 .old 文件改由 Delete /REBOOTOK 登记，下次系统重启自动清除，不影响本次安装与使用",
+    "版本号升级至 3.1.2，原有日程、提醒与桌面事项清单数据不受影响"
   ],
   "fileName": "Calendar.EXE",
-  "size": 67919782,
-  "sha256": "46e9d115f1866fe18fdac455ebb2cb117031d8a294bf944df1e5fe5265f58489",
-  "downloadUrl": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.1.1/Calendar.EXE",
-  "releasePage": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/tag/v3.1.1",
+  "size": 67922330,
+  "sha256": "ca666b14036859615a152a0ac1c9ade97c49b54bdd7ae1a404ff8393204615dc",
+  "downloadUrl": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.1.2/Calendar.EXE",
+  "releasePage": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/tag/v3.1.2",
   "changelogUrl": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/blob/main/CHANGELOG.md"
 }
