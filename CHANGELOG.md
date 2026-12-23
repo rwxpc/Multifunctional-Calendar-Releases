@@ -2,6 +2,14 @@
 
 多功能日历各版本更新记录（新版本在最上方）。
 
+## v3.1.1（2026-12-23）
+
+- 修复 Win7 x64 从 3.0.9 升级后任务栏系统日历未被替换的问题（Win10/11 不受影响）
+- 安装前先调用 clock-ctl.exe --stop 安全卸载旧时钟 hook，并清理 %APPDATA%\electron-calendar\hook.state 等陈旧注入状态，避免新主程序误判「已注入」而跳过
+- 升级安装后自动重启 explorer.exe，释放旧 .old DLL 映射，确保新 ClockHook.dll 被重新注入并接管系统日历
+- clock.ini 中保留用户时钟显示设置，[Launch] Cmd 指向新的 Calendar.exe
+- 版本号升级至 3.1.1，覆盖范围与 3.1.0 一致，升级安装不会丢失已有日程与清单数据
+
 ## v3.1.0（2026-12-23）
 
 - 内存占用优化：将 GPU 并入主进程（--in-process-gpu），消除独立 GPU 进程常驻开销，并规避 GPU 沙箱异常
