@@ -6,19 +6,20 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 版本号 | **3.1.2**（tag `v3.1.2`） |
+| 版本号 | **3.1.3**（tag `v3.1.3`） |
 | 发布日期 | 2026-12-23 |
-| 安装包 | [Calendar.EXE](https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.1.2/Calendar.EXE) |
-| 大小 | 67,922,330 字节 |
-| SHA-256 | `ca666b14036859615a152a0ac1c9ade97c49b54bdd7ae1a404ff8393204615dc` |
+| 安装包 | [Calendar.EXE](https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.1.3/Calendar.EXE) |
+| 大小 | 67,928,013 字节 |
+| SHA-256 | `11cc09831e07688f166707feea52b5cb9fe85ae1b80940b392f318fad54846d3` |
 
 ## 本版本更新
 
-- 修复 3.1.1 在 Windows 10/11 升级安装后桌面黑屏的问题（保留 Win7 系统日历替换修复）
-- 移除安装段结束并重启 explorer.exe 的逻辑：旧 hook 已由 clock-ctl.exe --stop 内部 ClockHookDetach/ClockHookStop 安全卸载，无需中断桌面 shell，避免提权安装器拉起高完整性 explorer 造成黑屏
-- 保留 clock-ctl.exe --stop 与 %APPDATA%\electron-calendar\hook.state 陈旧状态清理，Win7 升级后仍能重新注入并替换系统日历
-- 旧 .old 文件改由 Delete /REBOOTOK 登记，下次系统重启自动清除，不影响本次安装与使用
-- 版本号升级至 3.1.2，原有日程、提醒与桌面事项清单数据不受影响
+- 修复 Windows 7 升级安装后任务栏系统日历未被替换的问题，同时保持 Windows 10/11 不黑屏
+- 安装器按系统版本分支：仅 Windows 7（CurrentVersion=6.1）且此前安装过任务栏 hook 时，在复制完成后结束 explorer.exe 以释放旧 ClockHook.dll 映射，并依赖 Winlogon 以用户原完整性自动重启，不主动提权拉起
+- Windows 10/11 继续使用 ClockHook11.dll XAML hook 与 --stop 安全卸载，不重启 explorer，避免桌面黑屏
+- 保留 clock-ctl.exe --stop 与 %APPDATA%\electron-calendar\hook.state 陈旧状态清理，升级安装不丢失日程、提醒与桌面事项清单数据
+- 若 Win7 系统被禁用了 AutoRestartShell，安装后请手动重启 explorer.exe 或注销重新登录一次以完成任务栏日历替换
+- 版本号升级至 3.1.3
 
 ## 文件说明
 
