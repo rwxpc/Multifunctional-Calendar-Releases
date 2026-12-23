@@ -1,18 +1,19 @@
 {
   "name": "多功能日历",
-  "version": "3.0.9",
-  "tag": "v3.0.9",
-  "releaseDate": "2026-12-21",
+  "version": "3.1.0",
+  "tag": "v3.1.0",
+  "releaseDate": "2026-12-23",
   "notes": [
-    "更新程序图标为新版 Calendar.png（安装包图标、主程序图标、关于页 logo 同步更新）",
-    "版本号升级至 3.0.9，已安装 3.0.8 的用户现在可以通过「关于 → 检查更新」收到新版本提示",
-    "保留 3.0.8 的全部稳定性改进：语言包精简、休眠唤醒自愈、数据原子写入与损坏修复",
-    "升级安装不会丢失已有日程、清单与设置数据"
+    "内存占用优化：将 GPU 并入主进程（--in-process-gpu），消除独立 GPU 进程常驻开销，并规避 GPU 沙箱异常",
+    "内存占用优化：AudioService 内联到主进程，减少一个常驻辅助进程",
+    "内存占用优化：精简 Chromium 后台组件（崩溃上报、后台网络、组件更新、默认应用、扩展、同步、首次运行）",
+    "仅调整本程序自带的 Chromium 运行时开关，不依赖系统 Chrome/Chromium，提醒声音与天气联网功能不受影响",
+    "版本号升级至 3.1.0，覆盖范围与 3.0.9 一致，升级安装不会丢失已有日程与清单数据"
   ],
   "fileName": "Calendar.EXE",
-  "size": 67748903,
-  "sha256": "37d24951fd2bceb1c007acd08cbb0c88bfebc34c72823712cfa6759a53747bad",
-  "downloadUrl": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.0.9/Calendar.EXE",
-  "releasePage": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/tag/v3.0.9",
+  "size": 67757502,
+  "sha256": "e1c9a5bfa19b76ace34da578daea0f6e8cea65e5c0ac561aea55e7ca7bf3fc36",
+  "downloadUrl": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.1.0/Calendar.EXE",
+  "releasePage": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/tag/v3.1.0",
   "changelogUrl": "https://github.com/rwxpc/Multifunctional-Calendar-Releases/blob/main/CHANGELOG.md"
 }
