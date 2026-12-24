@@ -6,20 +6,21 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 版本号 | **3.1.3**（tag `v3.1.3`） |
-| 发布日期 | 2026-12-23 |
-| 安装包 | [Calendar.EXE](https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.1.3/Calendar.EXE) |
-| 大小 | 67,928,013 字节 |
-| SHA-256 | `11cc09831e07688f166707feea52b5cb9fe85ae1b80940b392f318fad54846d3` |
+| 版本号 | **3.1.6**（tag `v3.1.6`） |
+| 发布日期 | 2026-12-24 |
+| 安装包 | [Calendar.EXE](https://github.com/rwxpc/Multifunctional-Calendar-Releases/releases/download/v3.1.6/Calendar.EXE) |
+| 大小 | 67,914,706 字节 |
+| SHA-256 | `da8a62950e9eb0c6db19c10658c41d1134f045362ea668c72b3318269efbf8d1` |
 
 ## 本版本更新
 
-- 修复 Windows 7 升级安装后任务栏系统日历未被替换的问题，同时保持 Windows 10/11 不黑屏
-- 安装器按系统版本分支：仅 Windows 7（CurrentVersion=6.1）且此前安装过任务栏 hook 时，在复制完成后结束 explorer.exe 以释放旧 ClockHook.dll 映射，并依赖 Winlogon 以用户原完整性自动重启，不主动提权拉起
-- Windows 10/11 继续使用 ClockHook11.dll XAML hook 与 --stop 安全卸载，不重启 explorer，避免桌面黑屏
-- 保留 clock-ctl.exe --stop 与 %APPDATA%\electron-calendar\hook.state 陈旧状态清理，升级安装不丢失日程、提醒与桌面事项清单数据
-- 若 Win7 系统被禁用了 AutoRestartShell，安装后请手动重启 explorer.exe 或注销重新登录一次以完成任务栏日历替换
-- 版本号升级至 3.1.3
+- 修复 Windows 7 覆盖安装后桌面图标与壁纸无法恢复的问题，桌面正常显示、点击系统时间可正常弹出本程序日历
+- 修正 AutoRestartShell 判断：注册表值缺失（空串）时不再误判为"已禁用"，必须显式等于 1 才允许结束 explorer.exe 释放旧 ClockHook.dll 映射
+- 删除 3.1.5 的 PowerShell 提权兜底重启 explorer 逻辑，避免拉起高完整性 shell 造成桌面黑屏
+- 回退 3.1.4 的强制 app.exit(0) 负优化，保持任务栏 hook 安全卸载与程序退出清理流程完整
+- 保留 3.1.3 的 clock-ctl.exe --stop 安全 detach、hook.state 陈旧状态清理，以及仅 Windows 7 且此前安装过 hook 时才重启 explorer 的分支逻辑
+- 升级安装不丢失已有日程、提醒记录与桌面事项清单数据，Windows 10/11 不重启 explorer
+- 版本号升级至 3.1.6
 
 ## 文件说明
 
