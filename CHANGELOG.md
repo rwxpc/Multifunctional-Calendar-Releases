@@ -2,6 +2,16 @@
 
 多功能日历各版本更新记录（新版本在最上方）。
 
+## v3.1.7（2026-12-25）
+
+- 新增任务栏时钟 hook 自愈看门狗（clock-watchdog.cjs，由 boot.cjs 注入），解决 Windows 7 重启后「日历替换约 1 秒即失效、程序仍在后台」的问题
+- 看门狗周期读取 %APPDATA%\electron-calendar\hook.state，发现 hooked=0 / 状态缺失时按 3s→6s→12s→24s→48s→60s 退避重新调用 clock-ctl.exe --ensure，健康时 30 秒复查，直到 hook 恢复为 hooked=1
+- 看门狗监听 before-quit / will-quit，程序退出时立即停止，不干扰关机与任务栏 hook 安全卸载
+- 看门狗只读 hook.state 与调用 --ensure，不结束进程、不改注册表、不动 schedule/日志/提醒逻辑
+- 保持 3.1.6 的 Win7 覆盖安装修复（AutoRestartShell=1 才重启 explorer、禁止提权拉起高权限 shell、回滚强制退出）
+- 保持 3.1.6 的桌面恢复与点击系统时间弹出本程序日历行为，升级安装不丢失已有日程、提醒与桌面事项清单数据
+- 版本号升级至 3.1.7
+
 ## v3.1.6（2026-12-24）
 
 - 修复 Windows 7 覆盖安装后桌面图标与壁纸无法恢复的问题，桌面正常显示、点击系统时间可正常弹出本程序日历
